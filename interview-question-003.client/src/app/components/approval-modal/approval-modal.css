@@ -1,0 +1,92 @@
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1000;
+}
+
+.modal-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(520px, calc(100vw - 32px));
+  background: #ffffff;
+  border: 1px solid #ccc;
+  z-index: 1001;
+}
+
+.modal-header {
+  padding: 10px 16px;
+  background: #4a6785;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.modal-body {
+  padding: 16px;
+}
+
+.reason-label {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.reason-input {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #aaa;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 14px;
+  resize: vertical;
+}
+
+  .reason-input.is-invalid {
+    border-color: #dc3545;
+  }
+
+.error-text {
+  margin: 6px 0 0;
+  color: #dc3545;
+  font-size: 13px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 0 16px 16px;
+}
+
+.btn {
+  border: none;
+  border-radius: 3px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 20px;
+  cursor: pointer;
+}
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+.btn-primary {
+  background: #28a745;
+}
+
+.btn-danger {
+  background: #dc3545;
+}
+
+.btn-cancel {
+  background: #6c757d;
+}

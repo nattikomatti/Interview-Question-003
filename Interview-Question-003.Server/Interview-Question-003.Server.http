@@ -1,0 +1,6 @@
+@Interview_Question_003.Server_HostAddress = http://localhost:5171
+
+GET {{Interview_Question_003.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

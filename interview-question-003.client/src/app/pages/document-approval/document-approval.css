@@ -1,0 +1,124 @@
+.page {
+  max-width: 900px;
+  margin: 24px auto;
+  background: #ffffff;
+  border: 1px solid #ccc;
+}
+
+.page-header {
+  padding: 10px 16px;
+  background: #f0f0f0;
+  border-bottom: 1px solid #ccc;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+}
+
+.btn {
+  border: none;
+  border-radius: 3px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 20px;
+  cursor: pointer;
+}
+
+  .btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+.btn-approve {
+  background: #28a745;
+}
+
+.btn-reject {
+  background: #dc3545;
+}
+
+.alert {
+  margin: 0 16px 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+  background: #e8f5ea;
+  border-left: 3px solid #28a745;
+}
+
+.alert-error {
+  background: #fdeaea;
+  border-left-color: #dc3545;
+}
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+  .doc-table th,
+  .doc-table td {
+    padding: 9px 10px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+  }
+
+  .doc-table thead th {
+    background: #4a6785;
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+.col-check {
+  width: 50px;
+  text-align: center;
+}
+
+.col-title {
+  text-align: left;
+}
+
+.col-reason {
+  width: 220px;
+  text-align: left;
+  color: #555;
+}
+
+.col-status {
+  width: 130px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.row-locked {
+  background: #fafafa;
+  color: #888;
+}
+
+.status-approved {
+  color: #1e7e34;
+}
+
+.status-rejected {
+  color: #c82333;
+}
+
+.doc-table input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+  .doc-table input[type='checkbox']:disabled {
+    cursor: not-allowed;
+  }
+
+.empty-row {
+  padding: 24px !important;
+  text-align: center;
+  color: #888;
+}

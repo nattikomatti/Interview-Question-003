@@ -1,0 +1,86 @@
+<section class="page">
+  <header class="page-header">IT 03-1 รายการอนุมัติเอกสาร</header>
+
+  <div class="toolbar">
+    <button type="button"
+            class="btn btn-approve"
+            [disabled]="selectedCount === 0"
+            (click)="openModal('approve')">
+      อนุมัติ
+    </button>
+
+    <button type="button"
+            class="btn btn-reject"
+            [disabled]="selectedCount === 0"
+            (click)="openModal('reject')">
+      ไม่อนุมัติ
+    </button>
+  </div>
+
+  @if (alertMessage) {
+  <p class="alert" [class.alert-error]="alertType === 'error'">{{ alertMessage }}</p>
+  }
+
+  <table class="doc-table">
+    <thead>
+      <tr>
+        <th class="col-check">
+          <input type="checkbox"
+                 [checked]="allSelected"
+                 [disabled]="selectableDocuments.length === 0"
+                 (change)="toggleAll()"
+                 aria-label="เลือกทั้งหมด" />
+        </th>
+        <th class="col-title">รายการ</th>
+        <th class="col-reason">เหตุผล</th>
+        <th class="col-status">สถานะเอกสาร</th>
+      </tr>
+    </thead>
+
+    <tbody> 
+      @for (doc of documents; track doc.documentId) {
+      <tr [class.row-locked]="!doc.canApprove">
+        <td class="col-check">
+          <input type="checkbox"
+                 [checked]="isSelected(doc.documentId)"
+                 [disabled]="!doc.canApprove"
+                 (change)="toggleRow(doc)"
+                 [attr.aria-label]="'เลือก ' + doc.title" />
+        </td>
+        <td class="col-title">{{ doc.title }}</td>
+        <td class="col-reason">{{ doc.reason || '-' }}</td>
+        <td class="col-status"
+            [class.status-approved]="doc.statusId === status.APPROVED"
+            [class.status-rejected]="doc.statusId === status.REJECTED">
+          {{ doc.statusName }}
+        </td>
+      </tr>
+      } @empty {
+      <tr>
+        <td colspan="4" class="empty-row">
+          {{ loading ? 'กำลังโหลดข้อมูล...' : 'ยังไม่มีเอกสารในระบบ' }}
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+
+</section>
+
+@if (modalMode === 'approve') {
+<app-approval-modal title="ยืนยันการอนุมัติ"
+                    confirmText="อนุมัติ"
+                    confirmVariant="primary"
+                    [saving]="saving"
+                    (confirmed)="onConfirm($event)"
+                    (cancelled)="closeModal()" />
+}
+
+@if (modalMode === 'reject') {
+<app-approval-modal title="ยืนยันการไม่อนุมัติ"
+                    confirmText="ไม่อนุมัติ"
+                    confirmVariant="danger"
+                    [saving]="saving"
+                    (confirmed)="onConfirm($event)"
+                    (cancelled)="closeModal()" />
+}

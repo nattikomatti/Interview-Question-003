@@ -1,0 +1,13 @@
+:root {
+  font-family: 'Sarabun', 'Segoe UI', Tahoma, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #f5f5f5;
+  color: #212529;
+}

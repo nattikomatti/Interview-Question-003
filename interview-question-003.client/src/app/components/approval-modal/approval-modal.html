@@ -1,0 +1,31 @@
+<div class="modal-backdrop" (click)="onCancel()"></div>
+
+<div class="modal-dialog" role="dialog" aria-modal="true" [attr.aria-label]="title">
+  <div class="modal-header">{{ title }}</div>
+
+  <div class="modal-body">
+    <label class="reason-label" for="reasonInput">เหตุผล :</label>
+    <textarea id="reasonInput"
+              class="reason-input"
+              [class.is-invalid]="showError"
+              rows="6"
+              maxlength="500"
+              [(ngModel)]="reason"
+              (ngModelChange)="onReasonChange()"
+              [disabled]="saving"></textarea>
+    <p class="error-text" [hidden]="!showError">กรุณากรอกเหตุผล</p>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button"
+            class="btn"
+            [class.btn-primary]="confirmVariant === 'primary'"
+            [class.btn-danger]="confirmVariant === 'danger'"
+            [disabled]="saving"
+            (click)="onConfirm()">
+      {{ confirmLabel }}
+    </button>
+
+    <button type="button" class="btn btn-cancel" [disabled]="saving" (click)="onCancel()">ยกเลิก</button>
+  </div>
+</div>
