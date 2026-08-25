@@ -1,4 +1,5 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectorRef } from '@angular/core';
+
 
 import { DOCUMENT_STATUS, DocumentListItem } from '../../models/approval-document.model/approval-document.model-module';
 import { DocumentService } from '../../services/document.service';
@@ -13,7 +14,7 @@ type ModalMode = 'approve' | 'reject' | null;
 })
 export class DocumentApproval implements OnInit {
   private readonly documentService = inject(DocumentService);
-
+  private readonly cdr = inject(ChangeDetectorRef);
   readonly status = DOCUMENT_STATUS;
 
   documents: DocumentListItem[] = [];
@@ -39,18 +40,17 @@ export class DocumentApproval implements OnInit {
         this.selectedIds.clear();
         this.loading = false;
 
-        console.log('documents:', this.documents);
-        console.log('isArray:', Array.isArray(this.documents));
-        console.log('length:', this.documents?.length);
+        this.cdr.markForCheck();
       },
       error: (err: any) => {
         console.log('>>> error', err);
         this.loading = false;
         this.showAlert('โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error');
+        this.cdr.markForCheck();
       }
     });
   }
- 
+
   get selectableDocuments(): DocumentListItem[] {
     return this.documents.filter(d => d.canApprove);
   }
@@ -122,12 +122,14 @@ export class DocumentApproval implements OnInit {
         this.modalMode = null;
         this.loadDocuments();
         this.showAlert(result.message, 'success');
+        this.cdr.markForCheck();
       },
       error: err => {
         this.saving = false;
         this.modalMode = null;
         this.showAlert(err?.error?.message ?? 'บันทึกข้อมูลไม่สำเร็จ', 'error');
         this.loadDocuments();
+        this.cdr.markForCheck();
       }
     });
   }
